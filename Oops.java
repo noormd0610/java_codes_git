@@ -3,9 +3,9 @@ public class Oops {
 
     public static void main(String args[]) {
         Pen p1 = new Pen();
-        p1.setColor("red");
+        p1.setColor("orange");
         System.out.println(p1.color);
-        p1.setTip(8);
+        p1.setTip(4);
         System.out.println(p1.tip);
     }
 }
