@@ -1,22 +1,25 @@
- public class GetAndSet{
+
+public class GetAndSet {
+
     public static void main(String[] args) {
-        TeddyBear t1=new TeddyBear();
-        t1.setSecret("don");
-        System.out.println(t1.getSecret());
+        Car C1 = new Car();
+        C1.setColor("orange");
+        System.out.println(C1.getColor());
     }
- }
+}
 
- class TeddyBear{
-    public String fabric;
-    public int price;
-    private String secret;
+class Car {
 
-    public String getSecret(){
-        return this.secret;
-    }
+    public String Model;
+    private String color;
+    private int price;
 
-    public void setSecret(String secret){
-        this.secret=secret;
+    void setColor(String color) {
+        this.color = color;
     }
 
- }
+    String getColor() {
+        return this.color;
+    }
+
+}
