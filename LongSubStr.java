@@ -44,4 +44,3 @@ public class LongSubStr {
         System.out.println(UniqueStrWithK(s, k));
     }
 }
-//longest substring with K unique
