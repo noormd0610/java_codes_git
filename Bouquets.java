@@ -1,74 +1,67 @@
  public class Bouquets {
 
-    // 🔹 1. Find maximum element in array (this = latest day any flower blooms)
+    // 🔹 Find maximum bloom day
     public static int MaxEle(int bloomDay[]) {
         int max = bloomDay[0];
         for (int val : bloomDay) {
-            if (val > max) {
-                max = val;
-            }
+            if (val > max) max = val;
         }
         return max;
     }
 
-    // 🔹 2. Check how many bouquets can be made if "mid" = current day guess
-    // Logic:
-    // - Traverse array
-    // - If flower blooms (bloomDay[i] <= mid), count it
-    // - Need k adjacent to form 1 bouquet
-    // - If interrupted, reset count
-    public static int ispossible(int bloomDay[], int k, int mid) {
-        int Bouquet = 0;     // total bouquets formed
-        int countK = k;      // flowers needed for current bouquet
-
-        for (int i = 0; i < bloomDay.length; i++) {
-            if (bloomDay[i] <= mid) {    // flower bloomed by day mid
-                countK--;                // one flower added
-                if (countK == 0) {       // bouquet completed
-                    Bouquet++;
-                    countK = k;          // reset for next bouquet
-                }
-            } else {
-                countK = k;              // break → restart adjacency count
-            }
+    // 🔹 Find minimum bloom day
+    public static int MinEle(int bloomDay[]) {
+        int min = Integer.MAX_VALUE;
+        for (int val : bloomDay) {
+            min = Math.min(min, val);
         }
-        return Bouquet; // total bouquets we can form by day mid
+        return min;
     }
 
-    // 🔹 3. Binary Search on Answer (BSA)
-    // - Search range = [1 .. max(bloomDay)]
-    // - mid = current day guess
-    // - If we can make ≥ m bouquets → store and try smaller day
-    // - Else → need bigger day
-    public static int Bouquets(int bloomDay[], int m, int k) {
-        int left = 1;                   // earliest possible day
-        int right = MaxEle(bloomDay);   // latest bloom day
-        int res = -1;                   // answer
+    // 🔹 Check how many bouquets can be made by "mid" day
+    public static int ispossible(int bloomDay[], int k, int mid) {
+        int Bouquet = 0;
+        int countK = k;
 
-        // Quick check: not enough flowers
-        if (bloomDay.length < m * k) {
-            return -1;
+        for (int i = 0; i < bloomDay.length; i++) {
+            if (bloomDay[i] <= mid) {    // flower bloomed
+                countK--;
+                if (countK == 0) {       // k adjacent formed → 1 bouquet
+                    Bouquet++;
+                    countK = k;
+                }
+            } else {                     // reset if not adjacent
+                countK = k;
+            }
         }
+        return Bouquet;
+    }
+
+    // 🔹 Binary Search on Answer (minDay)
+    public static int Bouquets(int bloomDay[], int m, int k) {
+        int left = MinEle(bloomDay);     // earliest bloom day
+        int right = MaxEle(bloomDay);    // latest bloom day
+        int res = -1;
+
+        if (bloomDay.length < m * k) return -1; // not enough flowers
 
         while (left <= right) {
-            int mid = left + (right - left) / 2;   // guess a day
+            int mid = left + (right - left) / 2;  // try mid day
             int bouquets = ispossible(bloomDay, k, mid);
 
-            if (bouquets >= m) {
-                res = mid;          // possible → save
-                right = mid - 1;    // try earlier (minimize day)
-            } else {
-                left = mid + 1;     // not enough → need later
+            if (bouquets >= m) {          // possible → try smaller day
+                res = mid;
+                right = mid - 1;
+            } else {                      // not possible → need more days
+                left = mid + 1;
             }
         }
         return res;
     }
 
-    // 🔹 4. Driver code
     public static void main(String[] args) {
-        int bloomDay[] = {7,7,7,7,13,11,12,7};
-        int m = 2;
-        int k = 3;
-        System.out.println(Bouquets(bloomDay, m, k));   
+        int bloomDay[] = {7, 7, 7, 7, 13, 11, 12, 7};
+        int m = 2, k = 3;
+        System.out.println(Bouquets(bloomDay, m, k));
     }
 }
