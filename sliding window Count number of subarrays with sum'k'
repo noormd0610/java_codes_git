@@ -1,0 +1,35 @@
+import java.util.HashMap;
+
+public class SubarraySumK {
+
+    public static int subarraySum(int[] nums, int k) {
+        int count = 0;
+        int prefixSum = 0;
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+        map.put(0, 1); // important
+
+        for (int num : nums) {
+
+            // Step 1: update prefix sum
+            prefixSum += num;
+
+            // Step 2: check if (prefixSum - k) exists
+            if (map.containsKey(prefixSum - k)) {
+                count += map.get(prefixSum - k);
+            }
+
+            // Step 3: store/update prefixSum in map
+            map.put(prefixSum, map.getOrDefault(prefixSum, 0) + 1);
+        }
+
+        return count;
+    }
+
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, -3, 1, 1, 1, 4, 2, -3};
+        int k = 3;
+
+        System.out.println(subarraySum(arr, k));
+    }
+}
