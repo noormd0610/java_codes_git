@@ -44,6 +44,6 @@ public class LongestSubstringNoRepeat{
 
     public static void main(String[] args) {
         String s = "abcabcbb";
-        System.out.println(LongSubstringNoRepeat(s));  // Output: 2
+        System.out.println(LongSubstringNoRepeat(s));  // Output: 3
     }
 }
